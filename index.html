@@ -1,0 +1,251 @@
+<!-- Main HTML document for the dashboard -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Learning to Earning: How Education Drives Household Income in Malaysia</title>
+    
+    <!-- Load Vega, Vega-Lite, and Vega-Embed libraries for chart rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <!-- Link to external CSS styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Vega-Embed for embedding charts -->
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+    <!-- Hero Section: Dashboard title and subtitle -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">From Learning to Earning</h1>
+            <p class="hero-subtitle">How Education Drives Household Income in Malaysia</p>
+        </div>
+    </section>
+
+    <!-- Main Container: Contains all dashboard content -->
+    <div class="container">
+    <!-- Introduction Section: Context and key insights -->
+        <section class="intro-section">
+            <div class="intro-grid"> <!-- Two intro cards side by side -->
+                <div class="intro-card"> <!-- Malaysia's Socioeconomic Journey card -->
+                    <h2>🎓 Malaysia's Socioeconomic Journey</h2>
+                    <p>
+                        Malaysia's diverse states tell unique development stories. <strong>Sixteen regions</strong> showcase varying <strong>income</strong> and <strong>education levels</strong>. <strong>Seven years of data</strong> reveal fascinating regional patterns. <strong>Economic prosperity</strong> doesn't always guarantee <strong>educational success</strong>. <strong>Geographic location</strong> influences both <strong>wealth</strong> and <strong>learning opportunities</strong>. <strong>COVID-19</strong> disrupted traditional socioeconomic growth trajectories significantly.
+                    </p>
+                </div>
+                <div class="intro-card insights"> <!-- Did You Know? card -->
+                    <h2>🔍 Did You Know?</h2>
+                    <p>
+                        Some <strong>wealthy Malaysian states</strong> surprisingly lag in <strong>education</strong>. <strong>Female students</strong> consistently outperform <strong>males</strong> across education levels. Certain states dramatically <strong>climbed household income rankings</strong> recently. <strong>Geographic patterns</strong> reveal unexpected development corridors in Malaysia. <strong>Three states</strong> dominate both <strong>wealth</strong> and <strong>education metrics</strong>. <strong>Income growth</strong> doesn't always match <strong>educational advancement rates</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    <!-- Visualization Sections: All chart cards -->
+        <section class="viz-section">
+            <!-- Chart 1: Line Chart: Household income and education completion over time -->
+            <div class="viz-container" id="trends">
+                <div class="viz-header">
+                    <h3 class="viz-title">How have household income and education completion evolved over time?</h3>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-chart-container">
+                        <div id="line-chart"></div>
+                    </div>
+                    <div class="viz-description-container">
+                        <div class="viz-description">
+                            Malaysia's <strong>economic growth</strong> reflects diversification beyond traditional industries while <strong>education stability</strong> stems from sustained government infrastructure investment across the nation.<br><br>
+                            
+                            The <strong>pandemic</strong> revealed Malaysia's vulnerability to supply chain disruptions yet education systems adapted through <strong>digital learning platform</strong> implementations successfully.<br><br>
+                            
+                            <strong>Recovery</strong> occurred through government stimulus and infrastructure spending as educational investment creates <strong>skilled workforces</strong> attracting higher-paying industries nationwide.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 2: Choropleth Map - Income: Wealthiest and poorest states -->
+            <div class="viz-container" id="geography">
+                <div class="viz-header">
+                    <h3 class="viz-title">Where are Malaysia's wealthiest and poorest states located?</h3>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-chart-container">
+                        <div id="choropleth-income"></div>
+                    </div>
+                    <div class="viz-description-container">
+                        <div class="viz-description">
+                            <strong>Kuala Lumpur's</strong> wealth stems from concentrated <strong>financial services</strong> while <strong>federal territory clustering</strong> occurs through favorable government policies and <strong>east coast states</strong> face geographic challenges with distance barriers significantly.<br><br>
+                            <strong>Selangor</strong> prospers through <strong>proximity advantages</strong> and shared infrastructure as <strong>rural-urban disparities</strong> reflect historical colonial development patterns and <strong>Klang Valley concentration</strong> results from business agglomeration effects.<br><br>
+                            <em>Note: Normalization is not required for this map because the chart uses median household income, a direct and comparable value across states.</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 3: Choropleth Map - Education: Education completion by state -->
+            <div class="viz-container">
+                <div class="viz-header">
+                    <h3 class="viz-title">Which states excel in education completion, and does geography play a role?</h3>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-chart-container">
+                        <div id="choropleth-education"></div>
+                    </div>
+                    <div class="viz-description-container">
+                        <div class="viz-description">
+                            <strong>Educational uniformity</strong> results from Malaysia's <strong>centralized education system</strong> while geographic wealth disparities vanish through <strong>federal education funding</strong> and <strong>rural-urban parity</strong> occurs through deliberate boarding school policies nationwide.<br><br>
+                            <strong>Federal equalization</strong> succeeds through constitutional education mandates as <strong>Putrajaya's</strong> edge reflects concentrated <strong>administrative resources</strong> and strong <strong>institutional frameworks</strong> decouple education from local economic conditions effectively.<br><br>
+                            <em>Note: Normalization is not required for this map because the chart uses completion rates, which are already proportions relative to the cohort and directly comparable across states.</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Legend: Explains chart color meanings -->
+            <div class="color-legend">
+                <h3 class="legend-title">Chart Color Guide</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span style="font-size: 24px;">🥇</span>
+                        <div style="width: 20px; height: 20px; background-color: #B8860B; border-radius: 50%;"></div>
+                        <span style="font-weight: 600;">1st Place</span>
+                    </div>
+                    <div class="legend-item">
+                        <span style="font-size: 24px;">🥈</span>
+                        <div style="width: 20px; height: 20px; background-color: #708090; border-radius: 50%;"></div>
+                        <span style="font-weight: 600;">2nd Place</span>
+                    </div>
+                    <div class="legend-item">
+                        <span style="font-size: 24px;">🥉</span>
+                        <div style="width: 20px; height: 20px; background-color: #8B4513; border-radius: 50%;"></div>
+                        <span style="font-weight: 600;">3rd Place</span>
+                    </div>
+                    <div class="legend-item">
+                        <span style="font-size: 20px;">⚫</span>
+                        <div style="width: 20px; height: 20px; background-color: #000000; border-radius: 50%;"></div>
+                        <span style="font-weight: 600;">Others</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 4: Dumbbell Chart: Gap between income and education achievement -->
+            <div class="viz-container" id="gaps">
+                <div class="viz-header">
+                    <h3 class="viz-title">What is the gap between income and education achievement in each state?</h3>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-chart-container">
+                        <div id="dumbbell-chart"></div>
+                    </div>
+                    <div class="viz-description-container">
+                        <div class="viz-description">
+                            <strong>Educational over-performance</strong> occurs through <strong>federal funding</strong> ensuring uniformity while <strong>federal territories</strong> balance metrics through concentrated economic opportunities and <strong>large gaps</strong> indicate cultural values prioritizing educational success consistently.<br><br>
+                            <strong>Kelantan's</strong> pattern reflects strong <strong>Islamic educational traditions</strong> as <strong>constitutional mandates</strong> prevent states from neglecting investment and institutional frameworks prevent <strong>local economics</strong> determining educational outcomes nationwide.<br><br>
+                            <em>Note: Normalization (<code>[(x−min)/(max−min)]×100</code>) is needed to compare income and education, since they use different scales.</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 5: Bump Chart - Income: State income rankings over time -->
+            <div class="viz-container" id="rankings">
+                <div class="viz-header">
+                    <h3 class="viz-title">How have the richest and poorest states competed for position over time?</h3>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-chart-container">
+                        <div id="bump-income"></div>
+                    </div>
+                    <div class="viz-description-container">
+                        <div class="viz-description">
+                            <strong style="color: #B8860B;">Kuala Lumpur's</strong> dominance stems from entrenched <strong>financial advantages</strong> while <strong style="color: #8B4513;">Putrajaya</strong>-<strong style="color: #708090;">Selangor</strong> competition reflects <strong>administrative versus manufacturing</strong> dynamics and <strong>persistent bottom rankings</strong> result from structural geographic challenges limiting development opportunities.<br><br>
+                            
+                            <strong>Economic hierarchy resistance</strong> occurs through wealth's self-reinforcing cycles as <strong>COVID-19 stability</strong> suggests competitive advantages remain unchanged and <strong>geographic lock-in</strong> occurs when initial advantages create long-term dependencies.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 6: Bump Chart - Education: State education rankings over time -->
+            <div class="viz-container">
+                <div class="viz-header">
+                    <h3 class="viz-title">Which states lead and lag in education completion, and how stable are these rankings?</h3>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-chart-container">
+                        <div id="bump-education"></div>
+                    </div>
+                    <div class="viz-description-container">
+                        <div class="viz-description">
+                            <strong>Educational volatility</strong> occurs because <strong>centralized funding</strong> equalizes resources while <strong>minor percentage variations</strong> matter under federal standards and <strong>high baseline performance</strong> results from uniform national curriculum implementations nationwide.<br><br>
+                            
+                            <strong style="color: #8B4513;">Putrajaya's</strong> consistency reflects <strong>administrative advantages</strong> as <strong>ranking volatility</strong> indicates responsive systems promoting competition and <strong>universal success</strong> demonstrates centralized systems eliminating geographic disadvantages effectively.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 7: Butterfly Chart: Male vs female education completion rates -->
+            <div class="viz-container" id="gender">
+                <div class="viz-header">
+                    <h3 class="viz-title">How do male and female education completion rates compare across different levels?</h3>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-chart-container">
+                        <div id="butterfly-chart"></div>
+                    </div>
+                    <div class="viz-description-container">
+                        <div class="viz-description">
+                            <strong style="color: #E94B8A;">Female</strong> educational advantage emerges from nationwide <strong>cultural shifts</strong> while <strong>gender gaps</strong> expand because <strong style="color: #4A90E2;">males</strong> face workforce pressures and <strong>primary education similarity</strong> occurs through compulsory schooling law implementations effectively.<br><br>
+                            
+                            <strong>Secondary disparities</strong> reflect developmental differences as <strong>cultural perceptions</strong> influence <strong style="color: #4A90E2;">male</strong> participation and <strong style="color: #E94B8A;">female</strong> success transcends demographics through nationwide <strong>policy changes</strong> creating long-term educational advantage patterns.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer: Attribution and data sources -->
+    <footer class="footer">
+        <div style="margin-bottom: 15px;">
+            <p>Designed and Created by <strong>Gurgobind Singh Waldev Singh</strong></p>
+            <p>Published on <strong>October 21, 2025</strong></p>
+        </div>
+        <div>
+            <p><strong>Data Sources:</strong></p>
+            <p>
+                <a href="https://data.gov.my/data-catalogue/completion_school_state" target="_blank" rel="noopener noreferrer">School Completion by State - Data.gov.my</a> |
+                <a href="https://open.dosm.gov.my/data-catalogue/hh_income_state" target="_blank" rel="noopener noreferrer">Household Income by State - OpenDOSM</a> |
+                <a href="https://data.worldbank.org/topic/education?locations=MY" target="_blank" rel="noopener noreferrer">Education Indicators - World Bank Group</a> |
+                <a href="https://simplemaps.com/gis/country/my#admin1" target="_blank" rel="noopener noreferrer">Malaysia Map - SimpleMaps</a>
+            </p>
+            <p style="font-size: 0.95em; color: #bbb; margin-top: 5px;">Retrieved date: <strong>October 13, 2025</strong></p>
+        </div>
+        <div style="margin-top: 15px;">
+            <p>&copy; 2025 FIT3179 Data Visualisation Assignment 2 | Monash University</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Embed all visualizations using Vega-Embed
+        // Line Chart
+        vegaEmbed('#line-chart', 'line_chart_household_income_education.vg.json', {actions: false}).catch(console.error);
+        // Choropleth Map - Income
+        vegaEmbed('#choropleth-income', 'choropleth_map_household_income.vg.json', {actions: false}).catch(console.error);
+        // Choropleth Map - Education
+        vegaEmbed('#choropleth-education', 'choropleth_map_education.vg.json', {actions: false}).catch(console.error);
+        // Dumbbell Chart
+        vegaEmbed('#dumbbell-chart', 'dumbbell_chart_household_income_education.vg.json', {actions: false}).catch(console.error);
+        // Bump Chart - Income
+        vegaEmbed('#bump-income', 'bump_chart_household_income.vg.json', {actions: false}).catch(console.error);
+        // Bump Chart - Education
+        vegaEmbed('#bump-education', 'bump_chart_education.vg.json', {actions: false}).catch(console.error);
+        // Butterfly Chart
+        vegaEmbed('#butterfly-chart', 'butterfly_chart_education.vg.json', {actions: false}).catch(console.error);
+    </script>
+</body>
+</html>

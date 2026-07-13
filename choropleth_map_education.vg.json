@@ -1,0 +1,228 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Education Completion Rate by State, Malaysia (2016-2022)",
+    "fontSize": 20,
+    "fontWeight": "bold",
+    "anchor": "start",
+    "offset": 20
+  },
+  "params": [
+    {
+      "name": "selected_year",
+      "value": 2022,
+      "bind": {
+        "input": "select",
+        "options": [2016, 2017, 2019, 2020, 2022],
+        "labels": ["2016", "2017", "2019", "2020", "2022"],
+        "name": "Select Year: "
+      }
+    },
+    {
+      "name": "selected_stage",
+      "value": "secondary_upper",
+      "bind": {
+        "input": "select",
+        "options": ["primary", "secondary_lower", "secondary_upper"],
+        "labels": ["Primary", "Lower Secondary", "Upper Secondary"],
+        "name": "Education Stage: "
+      }
+    }
+  ],
+  "vconcat": [
+    {
+      "width": 900,
+      "height": 500,
+      "projection": {"type": "equalEarth"},
+      "view": {"stroke": "black", "strokeWidth": 2, "fill": "#e6f3ff"},
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/GurgobindSingh/FIT3179_Assignment2/main/malaysia_map.topojson",
+        "format": {"type": "topojson", "feature": "ne_10m_graticules_1"}
+      },
+      "mark": {"type": "geoshape", "stroke": "#cccccc", "strokeWidth": 0.5, "fill": null}
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/GurgobindSingh/FIT3179_Assignment2/main/choropleth_map_education.csv",
+        "format": {"type": "csv"}
+      },
+      "transform": [
+        {"filter": "toNumber(datum.year) == selected_year"},
+        {"filter": "datum.stage == selected_stage"},
+        {"filter": "datum.sex == 'both'"},
+        {
+          "lookup": "state",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/GurgobindSingh/FIT3179_Assignment2/main/malaysia_map.topojson",
+              "format": {"type": "topojson", "feature": "my"}
+            },
+            "key": "properties.name"
+          },
+          "as": "geo"
+        },
+        {"calculate": "toNumber(datum['completion'])", "as": "Completion_Rate"},
+        {
+          "calculate": "datum['Completion_Rate'] < 97 ? '95–97%' : datum['Completion_Rate'] < 98 ? '97–98%' : datum['Completion_Rate'] < 99 ? '98–99%' : datum['Completion_Rate'] < 100 ? '99–100%' : '100–103%'",
+          "as": "Completion_Level"
+        }
+      ],
+      "params": [
+        {
+          "name": "hover",
+          "select": {"type": "point", "on": "mouseover", "clear": "mouseout"}
+        },
+        {
+          "name": "completion_sel",
+          "select": {"type": "point", "fields": ["Completion_Level"]},
+          "bind": "legend"
+        }
+      ],
+      "mark": {"type": "geoshape"},
+      "encoding": {
+        "shape": {"field": "geo", "type": "geojson"},
+        "stroke": {
+          "condition": {"param": "hover", "value": "black"},
+          "value": "#ffffff"
+        },
+        "strokeWidth": {
+          "condition": {"param": "hover", "value": 2},
+          "value": 0.5
+        },
+        "color": {
+          "field": "Completion_Level",
+          "type": "ordinal",
+          "scale": {
+            "domain": ["95–97%", "97–98%", "98–99%", "99–100%", "100–103%"],
+            "range": ["#fee5d9", "#fcae91", "#fb6a4a", "#de2d26", "#a50f15"]
+          },
+          "legend": {
+            "title": ["Education Completion Rate (%) Relative to Initial Enrollment"],
+            "titleFontSize": 16,
+            "labelFontSize": 13,
+            "symbolSize": 300,
+            "orient": "top",
+            "direction": "horizontal",
+            "offset": 10,
+            "titleLimit": 600,
+            "labelLimit": 150,
+            "columnPadding": 20,
+            "symbolOffset": 10,
+            "titlePadding": 20
+          }
+        },
+        "opacity": {
+          "condition": {"param": "completion_sel", "value": 1},
+          "value": 0.2
+        },
+        "tooltip": [
+          {"field": "state", "type": "nominal", "title": "State"},
+          {"field": "Completion_Rate", "type": "quantitative", "format": ".2f", "title": "Completion Rate (%)"},
+          {"field": "Completion_Level", "type": "nominal", "title": "Completion Level"},
+          {"field": "stage", "type": "nominal", "title": "Education Stage"},
+          {"field": "year", "type": "ordinal", "title": "Year"}
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {"lon": 101.7, "lat": 3.15, "label": "★ KL", "stage": "primary"}
+        ]
+      },
+      "transform": [
+        {"filter": "selected_stage == 'primary'"},
+        {"filter": "selected_year == 2019 || selected_year == 2016"}
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "dx": 0,
+        "dy": -10,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#ffffff",
+        "stroke": "#000000",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {"lon": 102.25, "lat": 6.13, "label": "★ Kelantan 109%!", "stage": "secondary_upper"}
+        ]
+      },
+      "transform": [
+        {"filter": "selected_stage == 'secondary_upper'"},
+        {"filter": "selected_year == 2019"}
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "dx": 0,
+        "dy": 10,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#ffffff",
+        "stroke": "#000000",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {"year": 2016, "stage": "primary", "annotation": "💡 Strong primary education with most states achieving over 99% completion", "lon": 101.5, "lat": 8.2},
+          {"year": 2016, "stage": "secondary_lower", "annotation": "💡 Lower secondary challenges evident with Labuan at 78% and Sabah at 90%", "lon": 101.5, "lat": 8.2},
+          {"year": 2016, "stage": "secondary_upper", "annotation": "💡 Upper secondary shows wide gaps from Perlis 91% to Putrajaya 109%", "lon": 101.5, "lat": 8.2},
+          {"year": 2017, "stage": "primary", "annotation": "💡 Primary education excellence maintained across all states", "lon": 101.5, "lat": 8.2},
+          {"year": 2017, "stage": "secondary_lower", "annotation": "💡 Remarkable improvement as Labuan jumps to 99% while Putrajaya leads at 108%", "lon": 101.5, "lat": 8.2},
+          {"year": 2017, "stage": "secondary_upper", "annotation": "💡 Pahang faces challenges with a drop to 90.8% completion", "lon": 101.5, "lat": 8.2},
+          {"year": 2019, "stage": "primary", "annotation": "💡 Primary education remains steady with KL lowest at 91.6% and most states near 100%", "lon": 101.5, "lat": 8.2},
+          {"year": 2019, "stage": "secondary_lower", "annotation": "💡 Federal territories excel with Putrajaya and Terengganu exceeding 100%", "lon": 101.5, "lat": 8.2},
+          {"year": 2019, "stage": "secondary_upper", "annotation": "💡 Notable achievement as Kelantan surges to 109.2% completion rate", "lon": 101.5, "lat": 8.2},
+          {"year": 2020, "stage": "primary", "annotation": "💡 COVID-19 pandemic begins but primary rates remain strong above 95%", "lon": 101.5, "lat": 8.2},
+          {"year": 2020, "stage": "secondary_lower", "annotation": "💡 Pandemic impact becomes visible as some states show slight decline", "lon": 101.5, "lat": 8.2},
+          {"year": 2020, "stage": "secondary_upper", "annotation": "💡 Major pandemic disruption with Johor falling to 89.2%", "lon": 101.5, "lat": 8.2},
+          {"year": 2022, "stage": "primary", "annotation": "💡 Post-pandemic recovery underway as primary education stabilizes", "lon": 101.5, "lat": 8.2},
+          {"year": 2022, "stage": "secondary_lower", "annotation": "💡 Education system bounces back with most states returning to 95-100% range", "lon": 101.5, "lat": 8.2},
+          {"year": 2022, "stage": "secondary_upper", "annotation": "💡 Recovery continues with most states above 95% showing gradual improvement", "lon": 101.5, "lat": 8.2}
+        ]
+      },
+      "transform": [
+        {"filter": "datum.year == selected_year"},
+        {"filter": "datum.stage == selected_stage"}
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "color": "#de2d26",
+        "dx": 5,
+        "dy": 5
+      },
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "text": {"field": "annotation", "type": "nominal"}
+      }
+    }
+      ]
+    }
+  ]
+}
